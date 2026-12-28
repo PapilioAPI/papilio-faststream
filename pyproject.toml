@@ -7,40 +7,52 @@ name = "papilio-faststream"
 version = "0.1.0.dev0"
 description = "Event publishing, consumers, inbox and outbox for FastStream"
 readme = "README.md"
-requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = []
+requires-python = ">=3.11"
+dependencies = ["faststream>=0.7.9,<0.8"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-faststream"
+Documentation = "https://github.com/PapilioAPI/papilio-faststream/tree/main/docs"
 Issues = "https://github.com/PapilioAPI/papilio-faststream/issues"
 
+[project.scripts]
+papilio-faststream = "papilio_faststream.cli._main:main"
+
+[project.optional-dependencies]
+cli = ["faststream[cli]>=0.7.9,<0.8", "papilio-cli==0.1.0.dev0"]
+dishka = ["dishka>=1.10.1,<2", "dishka-faststream>=0.7.1,<0.8"]
+rabbit = ["faststream[rabbit]>=0.7.9,<0.8"]
+rabbit-dishka = ["papilio-faststream[rabbit]", "dishka>=1.10.1,<2"]
+outbox-postgresql = ["faststream-outbox[asyncpg]>=0.21,<0.22"]
+outbox-postgresql-dishka = ["papilio-faststream[outbox-postgresql]", "dishka>=1.10.1,<2"]
+inbox-postgresql = ["sqlalchemy-inbox>=0.2,<0.3"]
+inbox-postgresql-dishka = ["papilio-faststream[inbox-postgresql]", "dishka>=1.10.1,<2"]
+results-redis = ["papilio-redis[models]==0.1.0.dev0"]
+redis = ["faststream[redis]>=0.7.9,<0.8"]
+redis-dishka = ["papilio-faststream[redis]", "dishka>=1.10.1,<2"]
+nats = ["faststream[nats]>=0.7.9,<0.8"]
+nats-dishka = ["papilio-faststream[nats]", "dishka>=1.10.1,<2"]
+kafka = ["faststream[kafka]>=0.7.9,<0.8"]
+kafka-dishka = ["papilio-faststream[kafka]", "dishka>=1.10.1,<2"]
+confluent = ["faststream[confluent]>=0.7.9,<0.8"]
+confluent-dishka = ["papilio-faststream[confluent]", "dishka>=1.10.1,<2"]
+mqtt = ["faststream[mqtt]>=0.7.9,<0.8", "zmqtt>=0.2.4,<0.3"]
+mqtt-dishka = ["papilio-faststream[mqtt]", "dishka>=1.10.1,<2"]
+all = ["papilio-faststream[cli,rabbit,redis,nats,kafka,confluent,mqtt,results-redis]"]
+
 [dependency-groups]
-test = ["pytest>=9,<10"]
-dev = [
-    { include-group = "test" },
-    "pyright>=1.1.390,<2",
-    "ruff>=0.15,<1",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/papilio_faststream"]
-
-[tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--import-mode=importlib --strict-markers"
-
-[tool.ruff]
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "I"]
+test = ["papilio-faststream[all,cli,dishka,inbox-postgresql-dishka,outbox-postgresql-dishka,results-redis]", "pytest>=9,<10"]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["papilio_faststream", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_faststream"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["papilio_faststream", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
