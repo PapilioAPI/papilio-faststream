@@ -31,20 +31,20 @@ class RabbitApp(App):
     def include_router(self, router: RabbitRouter) -> None:
         """Attach a feature router before starting the application."""
         declarations = router.declarations
-        subscriptions = self._subscriptions.copy()
+        pending: set[str] = set()
         for declaration in declarations:
             name = declaration.queue.name
-            if name in subscriptions:
+            if name in self._subscriptions or name in pending:
                 raise ValueError(
                     f"Queue {name!r} already has a subscriber. "
                     "Use a separate queue for another event or consumer."
                 )
-            subscriptions.add(name)
+            pending.add(name)
         native_router = NativeRouter()
         for declaration in declarations:
             declaration.register(native_router)
         self._consumer.include_router(native_router)
-        self._subscriptions = subscriptions
+        self._subscriptions.update(pending)
 
     @asynccontextmanager
     async def producer(self) -> AsyncGenerator[RabbitProducer]:

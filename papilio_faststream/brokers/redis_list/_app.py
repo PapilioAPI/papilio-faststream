@@ -24,19 +24,19 @@ class RedisListApp(App):
     def include_router(self, router: RedisListRouter) -> None:
         """Attach a feature router before starting the application."""
         declarations = router.declarations
-        subscriptions = self._subscriptions.copy()
+        pending: set[str] = set()
         for declaration in declarations:
             key = declaration.target.name
-            if key in subscriptions:
+            if key in self._subscriptions or key in pending:
                 raise ValueError(
                     f"A Redis subscriber is already registered for {declaration.target.name!r}."
                 )
-            subscriptions.add(key)
+            pending.add(key)
         native_router = NativeRouter()
         for declaration in declarations:
             declaration.register(native_router)
         self._consumer.include_router(native_router)
-        self._subscriptions = subscriptions
+        self._subscriptions.update(pending)
 
     @asynccontextmanager
     async def producer(self) -> AsyncGenerator[RedisListProducer]:

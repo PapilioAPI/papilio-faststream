@@ -26,19 +26,19 @@ class MQTTApp(App):
     def include_router(self, router: MQTTRouter) -> None:
         """Attach a feature router before starting the application."""
         declarations = router.declarations
-        subscriptions = self._subscriptions.copy()
+        pending: set[str] = set()
         for declaration in declarations:
             topic_filter = declaration.broker_filter
-            if topic_filter in subscriptions:
+            if topic_filter in self._subscriptions or topic_filter in pending:
                 raise ValueError(
                     f"An MQTT subscriber is already registered for filter {topic_filter!r}."
                 )
-            subscriptions.add(topic_filter)
+            pending.add(topic_filter)
         native_router = NativeRouter()
         for declaration in declarations:
             declaration.register(native_router)
         self._consumer.include_router(native_router)
-        self._subscriptions = subscriptions
+        self._subscriptions.update(pending)
 
     @asynccontextmanager
     async def producer(self) -> AsyncGenerator[MQTTProducer]:

@@ -36,20 +36,20 @@ class KafkaApp(App):
     def include_router(self, router: KafkaRouter) -> None:
         """Attach a feature router before starting the application."""
         declarations = router.declarations
-        subscriptions = self._subscriptions.copy()
+        pending: set[tuple[str, str]] = set()
         for declaration in declarations:
             key = declaration.topic.name, declaration.group_id
-            if key in subscriptions:
+            if key in self._subscriptions or key in pending:
                 topic, group = key
                 raise ValueError(
                     f"Topic {topic!r} already has a subscriber in group {group!r}."
                 )
-            subscriptions.add(key)
+            pending.add(key)
         native_router = NativeRouter()
         for declaration in declarations:
             declaration.register(native_router)
         self._consumer.include_router(native_router)
-        self._subscriptions = subscriptions
+        self._subscriptions.update(pending)
 
     @asynccontextmanager
     async def producer(self) -> AsyncGenerator[KafkaProducer]:

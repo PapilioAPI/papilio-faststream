@@ -26,20 +26,20 @@ class NatsApp(App):
     def include_router(self, router: NatsRouter) -> None:
         """Attach a feature router before starting the application."""
         declarations = router.declarations
-        subscriptions = self._subscriptions.copy()
+        pending: dict[SubscriptionKey, Subscription] = {}
         for declaration in declarations:
             key = declaration.key
-            if key in subscriptions:
+            if key in self._subscriptions or key in pending:
                 raise ValueError(
                     f"A NATS subscriber is already registered for {declaration.subject!r} "
                     "with the same subscription, queue or durable consumer."
                 )
-            subscriptions[key] = declaration
+            pending[key] = declaration
         native_router = NativeRouter()
         for declaration in declarations:
             declaration.register(native_router)
         self._consumer.include_router(native_router)
-        self._subscriptions = subscriptions
+        self._subscriptions.update(pending)
 
     @asynccontextmanager
     async def producer(self) -> AsyncGenerator[NatsProducer]:
