@@ -27,6 +27,8 @@ def test_router_snapshot_is_independent_and_conflicts_are_atomic() -> None:
     @orders.subscriber(order_placed)
     async def place_order(event: OrderPlaced) -> None: ...
 
+    assert orders.declarations[0].handler is place_order
+
     with patch.object(RabbitBroker, "connect") as connect:
         first = RabbitApp("amqp://unused")
         second = RabbitApp("amqp://unused")
@@ -35,6 +37,7 @@ def test_router_snapshot_is_independent_and_conflicts_are_atomic() -> None:
         @orders.subscriber(order_placed, queue="archive")
         async def archive_order(event: OrderPlaced) -> None: ...
 
+        assert orders.declarations[1].handler is archive_order
         second.include_router(orders)
         with pytest.raises(ValueError, match="already has a subscriber"):
             first.include_router(orders)
@@ -66,3 +69,21 @@ def test_failed_producer_startup_closes_its_broker() -> None:
 
     assert exc_info.value is error
     stop.assert_awaited_once()
+
+
+def test_failed_registration_does_not_reserve_queue_names() -> None:
+    orders = RabbitRouter(queue="orders")
+
+    @orders.subscriber(order_placed)
+    async def place_order(event: OrderPlaced) -> None: ...
+
+    assert orders.declarations[0].handler is place_order
+
+    app = RabbitApp("amqp://unused")
+    with patch.object(RabbitBroker, "include_router", side_effect=RuntimeError):
+        with pytest.raises(RuntimeError):
+            app.include_router(orders)
+    app.include_router(orders)
+    broker = app.broker
+    assert isinstance(broker, RabbitBroker)
+    assert len(broker.subscribers) == 1

@@ -24,3 +24,7 @@ graph LR
 ## Import migration
 
 This project owns the `faststream` functionality extracted from `papilio-tasks`. Import it through `papilio_faststream`. [See usage](docs/README.md).
+
+## Router registration
+
+Each broker checks the incoming declarations against both its registered subscriptions and the current additions. It records the new names only after the native broker accepts the router. Including a router does not copy the full registration set.
