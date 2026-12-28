@@ -4,26 +4,39 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio FastStream">
   </picture>
   <h1>Papilio FastStream</h1>
-  <p>Event publishing, consumers, inbox and outbox for FastStream.</p>
-
-[فارسی](README.fa.md) · [Verification plan](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## Development status
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This private scaffold provides an importable package for Python 3.11+.
-The feature API is still in design.
+Publish and consume events, track progress and coordinate durable delivery with optional PostgreSQL inbox and outbox support.
 
-[Existing implementation](https://github.com/PapilioAPI/papilio-tasks/tree/main/papilio_tasks/faststream)
+Choose the broker extra for your producers and consumers. PostgreSQL inbox, outbox and Redis result tracking can be used independently.
 
-## Local installation
+## Install from source
 
-Run these commands from the repository root in a virtual environment.
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
 python -m pip install .
-python -c "import papilio_faststream"
 ```
 
-A successful import exits silently.
+## Example
+
+```python
+from papilio_faststream.results import Progress
+
+progress = Progress("running", {"completed": 12})
+assert progress.meta == {"completed": 12}
+```
+
+## Optional features
+
+`cli`, `dishka`, `rabbit`, `rabbit-dishka`, `outbox-postgresql`, `outbox-postgresql-dishka`, `inbox-postgresql`, `inbox-postgresql-dishka`, `results-redis`, `redis`, `redis-dishka`, `nats`, `nats-dishka`, `kafka`, `kafka-dishka`, `confluent`, `confluent-dishka`, `mqtt`, `mqtt-dishka`, `all`
+
+Example installation
+
+```sh
+python -m pip install ".[dishka]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-faststream/issues)

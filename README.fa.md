@@ -4,26 +4,39 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio FastStream">
   </picture>
   <h1>Papilio FastStream</h1>
-  <p dir="rtl">انتشار و دریافت رویدادها و مدیریت پیام‌های ورودی و خروجی در FastStream</p>
-
-[English](README.md) · [برنامهٔ آزمون](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## وضعیت توسعه
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-این مخزن خصوصی فعلاً ساختار اولیهٔ بسته را برای پایتون ۳.۱۱ و بالاتر دارد.
-رابط برنامه‌نویسی هنوز در مرحلهٔ طراحی است.
+ارسال و مصرف رویداد، پیگیری نتیجه و پشتیبانی اختیاری از Inbox و Outbox مبتنی بر PostgreSQL.
 
-[پیاده‌سازی فعلی](https://github.com/PapilioAPI/papilio-tasks/tree/main/papilio_tasks/faststream)
+افزونهٔ پیام‌رسان را بر اساس نیاز انتخاب کنید. صندوق ورودی و خروجی PostgreSQL و پیگیری نتیجه در Redis مستقل از هم هستند.
 
-## نصب محلی
+## نصب از سورس
 
-این دستورها را در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
 python -m pip install .
-python -c "import papilio_faststream"
 ```
 
-در صورت موفقیت، دستور دوم بدون نمایش پیام پایان می‌یابد.
+## نمونه
+
+```python
+from papilio_faststream.results import Progress
+
+progress = Progress("running", {"completed": 12})
+assert progress.meta == {"completed": 12}
+```
+
+## امکانات اختیاری
+
+`cli`, `dishka`, `rabbit`, `rabbit-dishka`, `outbox-postgresql`, `outbox-postgresql-dishka`, `inbox-postgresql`, `inbox-postgresql-dishka`, `results-redis`, `redis`, `redis-dishka`, `nats`, `nats-dishka`, `kafka`, `kafka-dishka`, `confluent`, `confluent-dishka`, `mqtt`, `mqtt-dishka`, `all`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install ".[dishka]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-faststream/issues)
