@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio FastStream">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio FastStream">
   </picture>
   <h1>Papilio FastStream</h1>
 </div>
@@ -12,9 +12,9 @@ Publish and consume events, track progress and coordinate durable delivery with 
 
 Choose the broker extra for your producers and consumers. PostgreSQL inbox, outbox and Redis result tracking can be used independently.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install .
@@ -38,5 +38,9 @@ Example installation
 ```sh
 python -m pip install ".[dishka]"
 ```
+
+## Related packages
+
+[`papilio-taskiq`](https://github.com/PapilioAPI/papilio-taskiq) · [`papilio-celery`](https://github.com/PapilioAPI/papilio-celery) · [`papilio-redis`](https://github.com/PapilioAPI/papilio-redis) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-faststream/issues)

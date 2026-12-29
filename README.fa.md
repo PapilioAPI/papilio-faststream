@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio FastStream">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio FastStream">
   </picture>
   <h1>Papilio FastStream</h1>
 </div>
@@ -12,9 +12,9 @@
 
 افزونهٔ پیام‌رسان را بر اساس نیاز انتخاب کنید. صندوق ورودی و خروجی PostgreSQL و پیگیری نتیجه در Redis مستقل از هم هستند.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install .
@@ -38,5 +38,9 @@ assert progress.meta == {"completed": 12}
 ```sh
 python -m pip install ".[dishka]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-taskiq`](https://github.com/PapilioAPI/papilio-taskiq) · [`papilio-celery`](https://github.com/PapilioAPI/papilio-celery) · [`papilio-redis`](https://github.com/PapilioAPI/papilio-redis) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-faststream/issues)
