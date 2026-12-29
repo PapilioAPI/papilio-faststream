@@ -18,7 +18,7 @@ assert progress.meta == {"completed": 12}
 
 ## Optional dependencies
 
-- `cli` — `faststream[cli]>=0.7.9,<0.8`, `papilio-cli==0.1.0.dev0`
+- `cli` — `faststream[cli]>=0.7.9,<0.8`, `papilio-cli==0.1.0`
 - `dishka` — `dishka>=1.10.1,<2`, `dishka-faststream>=0.7.1,<0.8`
 - `rabbit` — `faststream[rabbit]>=0.7.9,<0.8`
 - `rabbit-dishka` — `papilio-faststream[rabbit]`, `dishka>=1.10.1,<2`
@@ -26,7 +26,7 @@ assert progress.meta == {"completed": 12}
 - `outbox-postgresql-dishka` — `papilio-faststream[outbox-postgresql]`, `dishka>=1.10.1,<2`
 - `inbox-postgresql` — `sqlalchemy-inbox>=0.2,<0.3`
 - `inbox-postgresql-dishka` — `papilio-faststream[inbox-postgresql]`, `dishka>=1.10.1,<2`
-- `results-redis` — `papilio-redis[models]==0.1.0.dev0`
+- `results-redis` — `papilio-redis[models]==0.1.0`
 - `redis` — `faststream[redis]>=0.7.9,<0.8`
 - `redis-dishka` — `papilio-faststream[redis]`, `dishka>=1.10.1,<2`
 - `nats` — `faststream[nats]>=0.7.9,<0.8`
