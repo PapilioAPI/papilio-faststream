@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-faststream"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Event publishing, consumers, inbox and outbox for FastStream"
 readme = "README.md"
 license = "MIT"
@@ -21,7 +21,7 @@ Issues = "https://github.com/PapilioAPI/papilio-faststream/issues"
 papilio-faststream = "papilio_faststream.cli._main:main"
 
 [project.optional-dependencies]
-cli = ["faststream[cli]>=0.7.9,<0.8", "papilio-cli==0.1.0.dev0"]
+cli = ["faststream[cli]>=0.7.9,<0.8", "papilio-cli==0.1.0"]
 dishka = ["dishka>=1.10.1,<2", "dishka-faststream>=0.7.1,<0.8"]
 rabbit = ["faststream[rabbit]>=0.7.9,<0.8"]
 rabbit-dishka = ["papilio-faststream[rabbit]", "dishka>=1.10.1,<2"]
@@ -29,7 +29,7 @@ outbox-postgresql = ["faststream-outbox[asyncpg]>=0.21,<0.22"]
 outbox-postgresql-dishka = ["papilio-faststream[outbox-postgresql]", "dishka>=1.10.1,<2"]
 inbox-postgresql = ["sqlalchemy-inbox>=0.2,<0.3"]
 inbox-postgresql-dishka = ["papilio-faststream[inbox-postgresql]", "dishka>=1.10.1,<2"]
-results-redis = ["papilio-redis[models]==0.1.0.dev0"]
+results-redis = ["papilio-redis[models]==0.1.0"]
 redis = ["faststream[redis]>=0.7.9,<0.8"]
 redis-dishka = ["papilio-faststream[redis]", "dishka>=1.10.1,<2"]
 nats = ["faststream[nats]>=0.7.9,<0.8"]
